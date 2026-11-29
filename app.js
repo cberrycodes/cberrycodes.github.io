@@ -1,20 +1,26 @@
-// Points the Weekend Todo download button at the newest published build.
-// If anything goes wrong (offline, rate limit) the button keeps its fallback: the releases page.
+// Points each app's download button at its newest published build.
+// Buttons say which app they are for with data-apk="<tag prefix>|<file name>", e.g.
+// data-apk="weekend-todo-build-|weekend-todo.apk" matches releases tagged weekend-todo-build-N.
+// If anything goes wrong (offline, rate limit) a button keeps its fallback: the releases page.
 (function () {
-  var links = document.querySelectorAll("[data-weekend-todo-apk]");
+  var links = document.querySelectorAll("[data-apk]");
   if (!links.length || !window.fetch) return;
-  fetch("https://api.github.com/repos/cberrycodes/cberrycodes.github.io/releases?per_page=30")
+  fetch("https://api.github.com/repos/cberrycodes/cberrycodes.github.io/releases?per_page=50")
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (releases) {
-      var best = null, bestN = -1;
-      (releases || []).forEach(function (rel) {
-        var m = /^weekend-todo-build-(\d+)$/.exec(rel.tag_name || "");
-        if (!m || rel.draft || rel.prerelease) return;
-        var n = parseInt(m[1], 10);
-        var asset = (rel.assets || []).filter(function (a) { return a.name === "weekend-todo.apk"; })[0];
-        if (asset && n > bestN) { best = asset.browser_download_url; bestN = n; }
+      links.forEach(function (link) {
+        var parts = link.getAttribute("data-apk").split("|"), prefix = parts[0], file = parts[1];
+        var best = null, bestN = -1;
+        (releases || []).forEach(function (rel) {
+          var tag = rel.tag_name || "";
+          if (tag.indexOf(prefix) !== 0 || rel.draft || rel.prerelease) return;
+          var n = parseInt(tag.slice(prefix.length), 10);
+          if (isNaN(n) || String(n) !== tag.slice(prefix.length)) return;
+          var asset = (rel.assets || []).filter(function (a) { return a.name === file; })[0];
+          if (asset && n > bestN) { best = asset.browser_download_url; bestN = n; }
+        });
+        if (best) link.href = best;
       });
-      if (best) links.forEach(function (a) { a.href = best; });
     })
     .catch(function () {});
 })();
