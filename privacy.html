@@ -14,7 +14,7 @@
     <img src="logo.png" alt="Recipe Box logo">
     <div>
       <h1>Privacy policy</h1>
-      <div class="muted">Recipe Box, Weekend Todo, Life Log and Trainbook · last updated November 29, 2026</div>
+      <div class="muted">Recipe Box, Weekend Todo, Life Log and Trainbook · last updated November 30, 2026</div>
     </div>
   </header>
 
@@ -48,9 +48,10 @@ and reflection answers are saved as files on the device. In Trainbook: your work
     <li>reads your Google account's name and email address, only to show which account is
         signed in.</li>
   </ul>
-  <p>The app does not read, change or delete any other files in your Drive, and it does
-  not access Gmail, contacts, photos or any other Google service (except, for Trainbook only,
-  the read-only health data described below).</p>
+  <p>The app does not read, change or delete any other files in your Drive (except that Life Log,
+  if you turn on its linked apps, reads your own Weekend Todo and Trainbook files, as described
+  below), and it does not access Gmail, contacts, photos or any other Google service (except, for
+  Trainbook only, the read-only health data described below).</p>
   <p>You sign in on Google's own page; the app never sees your password. The sign-in token
   Google provides is stored only on your device (encrypted on Windows) and is never sent
   anywhere except to Google to perform the actions above.</p>
@@ -70,7 +71,14 @@ and reflection answers are saved as files on the device. In Trainbook: your work
   <p>Life Log is a private journal and is never shared: it has no sharing feature. Its "LifeLog"
   folder in your Drive holds your log and plain-text copies of it (daily.csv, events.jsonl,
   reflections.jsonl) so that you can read or analyse your own history. Only you, and anyone you
-  yourself choose to give those files to, can see them.</p>
+  yourself choose to give those files to, can see them. It also reads the weekly reviews you keep
+  in that folder's "reviews" subfolder, and never changes them.</p>
+  <p><strong>Linked apps (optional, on by default, switch off in Life Log's Settings):</strong> to save
+  you typing, the evening check-in reads your own Weekend Todo file (todo_data.json) and your
+  Trainbook folder in your Drive, and fills in what they already know, such as whether you worked
+  out. It only reads these files, never changes them, keeps a copy only on your device, and doesn't
+  copy their contents into the LifeLog folder; only the answers you save in your check-in end up in
+  your log.</p>
 
   <h2>Trainbook and health data</h2>
   <p>Trainbook is a private training log and is never shared: it has no sharing feature. Its
