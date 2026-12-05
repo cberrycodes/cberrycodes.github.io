@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obsidian</title>
+<meta name="description" content="Obsidian: a personal password vault for Windows, with Android to follow.">
+<link rel="icon" href="obsidian-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img class="app-icon" src="obsidian-icon.png" alt="">
+    <div>
+      <h1>Obsidian</h1>
+      <div class="muted">A personal password vault (in progress)</div>
+    </div>
+  </header>
+
+  <p>Obsidian is a password vault for one person: one encrypted vault file, a full copy on every device so it works offline, and copy-to-clipboard that clears itself. It is still being built and isn't offered to the public.</p>
+
+  <p><a class="button" data-apk="obsidian-build-|obsidian-setup.exe" href="https://github.com/cberrycodes/cberrycodes.github.io/releases">Download latest for Windows</a></p>
+  <p class="muted">Not finished yet: Google Drive sync, the Android app and security testing are still to come. The installer isn't code-signed, so Windows says "Windows protected your PC": click More info, then Run anyway.</p>
+
+  <div class="card">
+    <h2>What it does</h2>
+    <ul>
+      <li>Unlocking needs your master password and a Secret Key kept on each device, so a stolen copy of the vault file can't be guessed open.</li>
+      <li>Search, a password generator and keyboard shortcuts.</li>
+      <li>Copy a password or username to the clipboard; it clears itself after a short time. No autofill.</li>
+    </ul>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>Your vault is encrypted on your device before it is saved anywhere. Obsidian has no servers and never sees your master password or Secret Key. Once sync is added, it will store only its own encrypted file in your Google Drive.</p>
+
+  <footer><a href="index.html">All apps</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

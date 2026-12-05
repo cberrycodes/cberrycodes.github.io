@@ -1,5 +1,5 @@
 // Points each app's download button at its newest published build.
-// Buttons say which app they are for with data-apk="<tag prefix>|<file name>", e.g.
+// Buttons say which app they are for with data-apk="<tag prefix>|<file name>" (an .apk or a Windows .exe), e.g.
 // data-apk="weekend-todo-build-|weekend-todo.apk" matches releases tagged weekend-todo-build-N.
 // If anything goes wrong (offline, rate limit) a button keeps its fallback: the releases page.
 (function () {
@@ -20,6 +20,12 @@
           if (asset && n > bestN) { best = asset.browser_download_url; bestN = n; }
         });
         if (best) link.href = best;
+        else if (releases && releases.length) {
+          // The app hasn't published a build to this site yet.
+          link.removeAttribute("href");
+          link.textContent = "Download coming soon";
+          link.style.opacity = "0.55";
+        }
       });
     })
     .catch(function () {});
